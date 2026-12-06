@@ -1,0 +1,138 @@
+{
+  "env": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpuModel": "AMD EPYC 7K62 48-Core Processor",
+    "cpuCores": 4,
+    "nodeVersion": "v22.23.3",
+    "sqliteVersion": "3.51.3",
+    "quick": false,
+    "recordedAtUtc": "2026-12-06"
+  },
+  "w1": {
+    "id": "W1",
+    "name": "Short-lived open/close per write vs. persistent WAL handle",
+    "modes": [
+      {
+        "synchronous": "FULL",
+        "writes": 120,
+        "ephemeralTotalMs": 792.88,
+        "ephemeralMsPerWrite": 6.607,
+        "persistentTotalMs": 258.95,
+        "persistentMsPerWrite": 2.158,
+        "speedupX": 3.06
+      },
+      {
+        "synchronous": "NORMAL",
+        "writes": 120,
+        "ephemeralTotalMs": 754.19,
+        "ephemeralMsPerWrite": 6.285,
+        "persistentTotalMs": 3.26,
+        "persistentMsPerWrite": 0.027,
+        "speedupX": 231.28
+      }
+    ]
+  },
+  "w2": {
+    "id": "W2",
+    "name": "Per-token streaming delta transactions vs. CommitBatcher (64 events/tx)",
+    "modes": [
+      {
+        "profile": "workbench",
+        "events": 600,
+        "perEventTxMs": 14.88,
+        "perEventThroughput": 40335,
+        "batchedMs": 5.12,
+        "batchedTxCount": 10,
+        "batchedThroughput": 117076,
+        "speedupX": 2.9
+      },
+      {
+        "profile": "authority",
+        "events": 300,
+        "perEventTxMs": 618.63,
+        "perEventThroughput": 485,
+        "batchedMs": 12.45,
+        "batchedTxCount": 5,
+        "batchedThroughput": 24101,
+        "speedupX": 49.7
+      }
+    ]
+  },
+  "w3": {
+    "id": "W3",
+    "name": "Single contended DB vs. domain sharding & slow reader WAL pinning",
+    "contention": {
+      "stateWrites": 120,
+      "sharedDbP50Ms": 1.874,
+      "sharedDbP99Ms": 8.318,
+      "sharedDbTotalMs": 2790.92,
+      "shardedDbP50Ms": 2.267,
+      "shardedDbP99Ms": 4.537,
+      "shardedDbTotalMs": 285.69,
+      "p99ReductionX": 1.83
+    },
+    "slowReaderWalPin": {
+      "walBytesWhileReaderPinned": 6225352,
+      "truncateBlockedBusy": 1,
+      "walBytesAfterReaderReleasedAndTruncated": 0
+    }
+  },
+  "w4": {
+    "id": "W4",
+    "name": "Sustained overwrite WAL size: uncapped vs. autocheckpoint + journal_size_limit",
+    "commits": 600,
+    "variants": [
+      {
+        "label": "uncapped_no_autocheckpoint",
+        "walAutocheckpointFrames": 0,
+        "journalSizeLimitBytes": -1,
+        "totalMs": 42.23,
+        "peakWalBytes": 25482232,
+        "finalWalBytes": 25482232
+      },
+      {
+        "label": "native_autocheckpoint_64MiB_cap",
+        "walAutocheckpointFrames": 1000,
+        "journalSizeLimitBytes": 67108864,
+        "totalMs": 123.14,
+        "peakWalBytes": 4152992,
+        "finalWalBytes": 4152992
+      },
+      {
+        "label": "tight_autocheckpoint_1MiB_cap",
+        "walAutocheckpointFrames": 200,
+        "journalSizeLimitBytes": 1048576,
+        "totalMs": 389.17,
+        "peakWalBytes": 865232,
+        "finalWalBytes": 865232
+      }
+    ]
+  },
+  "chaos": {
+    "id": "X1-X3",
+    "x1ColdStartStorm": {
+      "processes": 12,
+      "naiveFailures": 6,
+      "hardenedFailures": 0
+    },
+    "x2PrivateSidecarPermissions": {
+      "platform": "linux",
+      "dbModeOctal": "0o600",
+      "walModeOctal": "0o600",
+      "shmModeOctal": "0o600",
+      "allStrict0600": true
+    },
+    "x3CorruptPageBinarySalvage": {
+      "dbSizeBytes": 6164480,
+      "totalRowsBeforeCorruption": 12000,
+      "corruptedPagesInjected": 3,
+      "naiveSelectFailed": true,
+      "rowsRecovered": 11976,
+      "recoveryRatePct": 99.8,
+      "corruptRangesSplit": 28,
+      "targetIntegrityOk": true,
+      "salvageMs": 93.96
+    }
+  }
+}

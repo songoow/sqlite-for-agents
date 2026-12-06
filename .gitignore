@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+.local/
+tmp/
+coverage/

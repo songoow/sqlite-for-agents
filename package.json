@@ -1,0 +1,36 @@
+{
+  "name": "sqlite-for-agents",
+  "version": "0.1.0",
+  "description": "Production SQLite architecture playbook, zero-dependency hardened node:sqlite recipes, and reproducible benchmarks/chaos proofs for local-first AI & Code Agents.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "exports": {
+    ".": "./recipes/index.ts",
+    "./hardened-sqlite": "./recipes/hardened-sqlite.ts",
+    "./commit-batcher": "./recipes/commit-batcher.ts",
+    "./rowid-salvage": "./recipes/rowid-salvage.ts"
+  },
+  "scripts": {
+    "test": "node --no-warnings --test tests/*.test.ts",
+    "bench": "node --no-warnings benchmarks/run-all.ts",
+    "bench:quick": "node --no-warnings benchmarks/run-all.ts --quick",
+    "bench:w1": "node --no-warnings benchmarks/w1-short-conn-vs-pool.ts",
+    "bench:w2": "node --no-warnings benchmarks/w2-delta-vs-batch.ts",
+    "bench:w3": "node --no-warnings benchmarks/w3-single-vs-sharded-and-wal.ts",
+    "bench:w4": "node --no-warnings benchmarks/w4-wal-cap-and-checkpoint.ts",
+    "bench:chaos": "node --no-warnings benchmarks/x1-x3-chaos-proofs.ts"
+  },
+  "keywords": [
+    "sqlite",
+    "node-sqlite",
+    "ai-agents",
+    "code-agents",
+    "local-first",
+    "wal",
+    "benchmarks",
+    "crash-recovery"
+  ]
+}
